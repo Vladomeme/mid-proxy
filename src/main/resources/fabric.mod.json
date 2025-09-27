@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "mid-proxy",
+  "version": "${version}",
+
+  "name": "MID Proxy",
+  "description": "A proxy addon for Monumenta Item Dictionary",
+  "authors": [
+    "Vladomeme"
+  ],
+  "contact": {
+  },
+
+  "license": "MIT",
+  "icon": "assets/mid-proxy/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "net.midproxy.main.MidProxy"
+    ],
+    "modmenu": [
+      "net.midproxy.main.config.ModMenu"
+    ]
+  },
+  "mixins": [
+    "mid-proxy.mixins.json"
+  ],
+  "depends": {
+    "fabric": "*",
+    "minecraft": "*",
+    "yet_another_config_lib_v3": "*",
+    "monumentaitemdictionary": "*"
+  }
+}
