@@ -35,24 +35,28 @@ public class MidProxy implements ClientModInitializer {
                 connection.connect();
                 String result = new String(connection.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
 
-                LOGGER.info("Finished proxy data request");
+                LOGGER.info("Finished proxy data request: {}", result.isEmpty() ? "failure" : "success");
 
-                if (!result.isEmpty()) onSuccess.accept(result);
-                else onFailure.run();
+                if (!result.isEmpty()) {
+                    MinecraftClient.getInstance().inGameHud.getChatHud().addMessage(
+                            Text.literal("[MID Proxy] Monumenta Item Dictionary data request is finished.")
+                                    .setStyle(Style.EMPTY.withColor(Formatting.GREEN)));
+                    onSuccess.accept(result);
+                    return;
+                }
             }
             catch (SocketTimeoutException e) {
                 MinecraftClient.getInstance().inGameHud.getChatHud().addMessage(
-                        Text.literal("Failed to reach Monumenta API using proxy: timed out.")
+                        Text.literal("[MID Proxy] Monumenta Item Dictionary data request timed out, API or proxy might be unreachable. Try again later.")
                                 .setStyle(Style.EMPTY.withColor(Formatting.RED)));
-                onFailure.run();
             }
             catch (Exception e) {
                 MinecraftClient.getInstance().inGameHud.getChatHud().addMessage(
-                        Text.literal("An error occurred trying to request data from Monumenta API using proxy.")
+                        Text.literal("[MID Proxy] An error occurred during an Monumenta Item Dictionary data request.")
                                 .setStyle(Style.EMPTY.withColor(Formatting.RED)));
-                onFailure.run();
                 e.printStackTrace();
             }
+            onFailure.run();
         }).start();
     }
 }
